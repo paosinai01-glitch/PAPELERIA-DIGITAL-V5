@@ -54,6 +54,25 @@ footer{color:#7b3650}
  #loginCard .login-help{font-size:.92rem}
 }
 
+
+/* V6.1: presentación independiente del acceso y las actividades */
+body:has(#studentApp.hide):has(#teacherPanel.hide) main{max-width:none;padding:0}
+.eti-hero{width:100%;max-width:none;min-height:100svh;aspect-ratio:auto;margin:0;border-radius:0;display:flex;align-items:flex-end;justify-content:center;padding: max(42vh, 250px) 12px 24px;overflow:visible}
+.eti-hero-image{position:absolute;inset:0;aspect-ratio:auto;background-size:cover;background-position:center top;z-index:-1}
+#loginCard{position:relative;inset:auto;width:min(48vw,600px);min-height:0;max-height:none;overflow:visible;margin:0;padding:12px 22px;background:#fffaf3;border-radius:22px}
+#loginCard #studentLoginFields{grid-template-columns:1fr 1fr;max-width:100%;gap:4px 12px}
+#loginCard #studentLoginFields label:first-child{grid-column:1;grid-row:1}
+#loginCard #loginGroup{grid-column:1;grid-row:2}
+#loginCard label[for=loginNumber]{grid-column:2;grid-row:1}
+#loginCard #loginNumber{grid-column:2;grid-row:2}
+#loginCard p:has(#loginPassword){max-width:100%}
+body:has(#studentApp:not(.hide)),body:has(#teacherPanel:not(.hide)){background:linear-gradient(#fff7eddf,#fff7eddf),url('portada_eti96.webp') center top/cover fixed}
+body:has(#studentApp:not(.hide)) .eti-hero,body:has(#teacherPanel:not(.hide)) .eti-hero{min-height:0;height:auto;padding:12px;margin-bottom:12px;border-radius:0 0 18px 18px;justify-content:flex-end;align-items:center;background:#800c2e;gap:12px}
+body:has(#studentApp:not(.hide)) .eti-hero-image,body:has(#teacherPanel:not(.hide)) .eti-hero-image{position:relative;inset:auto;z-index:0;width: min(55%,340px);height:100px;background-size:100% auto;background-position:top; margin-right:auto;border-radius:8px}
+body:has(#studentApp:not(.hide)) #loginCard,body:has(#teacherPanel:not(.hide)) #loginCard{width:auto;padding:8px;background:transparent;border:0;box-shadow:none}
+body:has(#studentApp:not(.hide)) #loginCard > :not(.row):not(#loginStatus),body:has(#teacherPanel:not(.hide)) #loginCard > :not(.row):not(#loginStatus),body:has(#studentApp:not(.hide)) #loginCard > .row:has(input),body:has(#teacherPanel:not(.hide)) #loginCard > .row:has(input),body:has(#studentApp:not(.hide)) #loginButton,body:has(#teacherPanel:not(.hide)) #loginButton{display:none!important}
+body:has(#studentApp:not(.hide)) #loginStatus,body:has(#teacherPanel:not(.hide)) #loginStatus{color:white;max-width:260px}
+@media(max-width:760px){.eti-hero{padding:0 10px 20px;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}.eti-hero-image{position:relative;inset:auto;width:calc(100% + 20px);height:auto;aspect-ratio:1648/420;background-size:100% auto;z-index:0}#loginCard{width:min(100%,520px);margin:0;padding:16px}body:has(#studentApp:not(.hide)) .eti-hero,body:has(#teacherPanel:not(.hide)) .eti-hero{flex-direction:row}#loginCard #studentLoginFields{grid-template-columns:1fr}#loginCard #studentLoginFields label:first-child,#loginCard #loginGroup,#loginCard label[for=loginNumber],#loginCard #loginNumber{grid-column:auto;grid-row:auto}}
 </style></head><body>
 <header class="sr-only"><h1>Papelería Digital ETI 96</h1><p>Retos Matemáticos</p></header>
 <main>
