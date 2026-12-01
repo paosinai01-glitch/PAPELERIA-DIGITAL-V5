@@ -73,6 +73,18 @@ body:has(#studentApp:not(.hide)) #loginCard,body:has(#teacherPanel:not(.hide)) #
 body:has(#studentApp:not(.hide)) #loginCard > :not(.row):not(#loginStatus),body:has(#teacherPanel:not(.hide)) #loginCard > :not(.row):not(#loginStatus),body:has(#studentApp:not(.hide)) #loginCard > .row:has(input),body:has(#teacherPanel:not(.hide)) #loginCard > .row:has(input),body:has(#studentApp:not(.hide)) #loginButton,body:has(#teacherPanel:not(.hide)) #loginButton{display:none!important}
 body:has(#studentApp:not(.hide)) #loginStatus,body:has(#teacherPanel:not(.hide)) #loginStatus{color:white;max-width:260px}
 @media(max-width:760px){.eti-hero{padding:0 10px 20px;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}.eti-hero-image{position:relative;inset:auto;width:calc(100% + 20px);height:auto;aspect-ratio:1648/420;background-size:100% auto;z-index:0}#loginCard{width:min(100%,520px);margin:0;padding:16px}body:has(#studentApp:not(.hide)) .eti-hero,body:has(#teacherPanel:not(.hide)) .eti-hero{flex-direction:row}#loginCard #studentLoginFields{grid-template-columns:1fr}#loginCard #studentLoginFields label:first-child,#loginCard #loginGroup,#loginCard label[for=loginNumber],#loginCard #loginNumber{grid-column:auto;grid-row:auto}}
+
+/* V6.2: lienzo proporcional y fondo independiente */
+body:has(#studentApp.hide):has(#teacherPanel.hide) .eti-hero{display:block;position:relative;width:max(100vw,177.68svh);height:auto;min-height:0;aspect-ratio:1672/941;padding:0;margin:0;left:50%;transform:translateX(-50%);overflow:hidden;container-type:inline-size}
+body:has(#studentApp.hide):has(#teacherPanel.hide) .eti-hero-image{position:absolute;inset:0;width:100%;height:100%;background-size:100% 100%;z-index:-1}
+body:has(#studentApp.hide):has(#teacherPanel.hide) #loginCard{position:absolute;left:25%;top:45.3%;width:50%;height:49.5%;padding:1.1cqw 3.2cqw;margin:0;border-radius:3cqw;background:#fff7eb;border:2px solid #800c2e;display:flex;flex-direction:column;justify-content:center;gap:.35cqw;box-shadow:none;font-size:1.05cqw;overflow:auto}
+#loginCard h2{font-size:1.9cqw;margin:0}#loginCard .login-help{display:none}#loginCard .row:has(input[name=tipoAcceso]){margin:0;gap:1cqw}#loginCard input:not([type=radio]),#loginCard select{min-height:0;padding:.45cqw .7cqw;font-size:inherit;border-radius:.8cqw}#loginCard p:has(#loginPassword){margin:.3cqw 0}#loginCard button{min-height:0;padding:.55cqw 1.2cqw;font-size:inherit}#loginCard #loginStatus{font-size:.85cqw;margin:0;max-width:none}#loginCard #studentLoginFields,#loginCard #teacherLoginFields{width:100%;max-width:none}#loginCard #studentLoginFields{gap:.2cqw .8cqw}
+body:has(#studentApp.hide):has(#teacherPanel.hide){overflow-x:hidden}body:has(#studentApp.hide):has(#teacherPanel.hide) footer{display:none}
+body:has(#studentApp:not(.hide)),body:has(#teacherPanel:not(.hide)){background-color:#fff4e7;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23800c2e' stroke-width='2' opacity='.12'%3E%3Crect x='18' y='22' width='48' height='64' rx='5' transform='rotate(-12 42 54)'/%3E%3Cpath d='M30 39h24m-24 12h24m-24 12h18M145 28l13 -8 48 80 -13 8zM193 108l14 8 -1 -16M35 175l62 -35 10 17 -62 35zM49 167l5 8m9 -16 5 8m9 -16 5 8M155 170h45v48h-45zM162 181h31m-31 12h31m-31 12h22'/%3E%3C/g%3E%3C/svg%3E");background-size:240px;background-attachment:fixed}
+body:has(#studentApp:not(.hide)) .eti-hero-image,body:has(#teacherPanel:not(.hide)) .eti-hero-image{background:none;height:auto;width:auto;color:white;font-size:clamp(1rem,2vw,1.5rem);font-weight:800;line-height:1.2}
+body:has(#studentApp:not(.hide)) .eti-hero-image:after,body:has(#teacherPanel:not(.hide)) .eti-hero-image:after{content:'Papelería Digital · ETI 96'}
+body:has(#studentApp:not(.hide)) #loginCard,body:has(#teacherPanel:not(.hide)) #loginCard{font-size:1rem}body:has(#studentApp:not(.hide)) #loginCard button,body:has(#teacherPanel:not(.hide)) #loginCard button{padding:10px 14px}body:has(#studentApp:not(.hide)) #loginStatus,body:has(#teacherPanel:not(.hide)) #loginStatus{font-size:.8rem}
+@media(max-width:760px),(max-aspect-ratio: 1/1){body:has(#studentApp.hide):has(#teacherPanel.hide) .eti-hero{width:100%;left:auto;transform:none;aspect-ratio:auto;min-height:100svh;overflow:visible;padding:0 12px 20px}body:has(#studentApp.hide):has(#teacherPanel.hide) .eti-hero-image{position:relative;width:calc(100% + 24px);margin-left:-12px;height:auto;aspect-ratio:1672/425;background-size:100% auto;background-position:top}body:has(#studentApp.hide):has(#teacherPanel.hide) #loginCard{position:relative;left:auto;top:auto;width:100%;height:auto;padding:18px;font-size:1rem;border-radius:20px;gap:8px}#loginCard h2{font-size:1.5rem}#loginCard input:not([type=radio]),#loginCard select,#loginCard button{min-height:44px;padding:8px 12px}#loginCard #loginStatus{font-size:.85rem}#loginCard #studentLoginFields{grid-template-columns:1fr;gap:5px}#loginCard #studentLoginFields label:first-child,#loginCard #loginGroup,#loginCard label[for=loginNumber],#loginCard #loginNumber{grid-column:auto;grid-row:auto}}
 </style></head><body>
 <header class="sr-only"><h1>Papelería Digital ETI 96</h1><p>Retos Matemáticos</p></header>
 <main>
@@ -88,7 +100,7 @@ body:has(#studentApp:not(.hide)) #loginStatus,body:has(#teacherPanel:not(.hide))
 <section class="card hide" id="challenge" aria-live="polite"><div class="row space"><h2>5. Resuelve tus retos</h2><span class="pill" id="counter">Reto 1 de 5</span></div><div class="progress" aria-label="Progreso de los retos"><span id="bar" style="width:0%"></span></div><aside id="challengeCart" class="challenge-cart" aria-label="Artículos seleccionados para estos retos"><h3>🛒 Tus artículos para resolver los retos</h3><p class="small muted">Consulta sus precios y cantidades en cualquier momento. Calcula tú el total.</p><div id="challengeCartItems" class="challenge-cart-grid"></div></aside><div id="task" class="task"></div><p class="muted small">Puedes usar tu cuaderno. No se muestra el resultado antes de responder.</p><label for="answer"><strong>Tu respuesta:</strong></label><div class="row"><input class="answer" id="answer" type="number" inputmode="decimal" step="any" placeholder="Escribe un número"><button id="check">Comprobar</button></div><div class="row" style="margin-top:10px"><button class="secondary" id="hintButton">💡 Necesito una pista</button></div><div id="hint" class="hint hide"><div id="hintSteps"></div><div id="hintChoice" class="hide"><strong>Pista 3. Elige la operación</strong><p>¿Qué operación necesitas realizar?</p><div class="row" id="signs"></div></div><p id="hintQuestion" class="hide"></p><p class="status" id="signFeedback" role="status"></p></div><p id="feedback" class="status" role="status"></p><button id="next" class="hide">Siguiente reto →</button></section>
 <section class="card hide" id="finish"><h2>🎉 ¡Compra completada!</h2><p>Resolviste los cinco retos. Se descontó de tu presupuesto el costo de los productos.</p><p><strong>Dinero restante: <span id="finalBalance"></span></strong></p><button id="again">Hacer otra compra</button><button class="secondary" id="reset">Comenzar de nuevo</button></section>
 <section class="card"><h2>Para la actividad en clase</h2><p class="small">Cada estudiante resuelve sus propias operaciones. Las pistas orientan la elección del signo, sin dar la respuesta numérica. Los intentos, las pistas y los signos elegidos se guardan en Firebase para que la docente pueda revisar el proceso. No escribas datos personales en las respuestas.</p></section>
-</div></main><footer>Papelería Digital · Recurso didáctico de aritmética · Versión 6</footer>
+</div></main><footer>Papelería Digital · Recurso didáctico de aritmética · Versión 6.2</footer>
 <script>
 'use strict';
 const items=[
@@ -357,6 +369,12 @@ function renderAnalytics(out, snapshots){
   selector.append(opt);
  }
  panel.append(selector);
+ const mode=document.createElement('select');mode.setAttribute('aria-label','Filtrar modalidad');panel.append(document.createTextNode(' · Modalidad: '),mode);
+ const sessionPicker=document.createElement('select');sessionPicker.setAttribute('aria-label','Elegir sesión');panel.append(document.createTextNode(' · Sesión: '),sessionPicker);
+ const modality=s=>{const r=s.retos?.[0];return r?.categoria&&r?.nivel?r.categoria+' · '+r.nivel:'Histórica / sin nivel registrado'};
+ function dateLabel(s){return s.fecha?.toDate?.()?.toLocaleString('es-MX')||'Sin fecha';}
+ function updateModes(){mode.replaceChildren();const all=grouped.get(selector.value)||[];for(const m of [...new Set(all.map(modality))]){const o=document.createElement('option');o.value=m;o.textContent=m;mode.append(o);}updateSessions();}
+ function updateSessions(){sessionPicker.replaceChildren();const all=(grouped.get(selector.value)||[]).filter(s=>modality(s)===mode.value&&s.estado==='finalizada'&&s.retos?.length===5).sort((a,b)=>(a.fecha?.toMillis?.()||0)-(b.fecha?.toMillis?.()||0));all.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=dateLabel(s);sessionPicker.append(o);});sessionPicker.selectedIndex=all.length-1;render();}
  const charts=document.createElement('div');charts.style.marginTop='16px';panel.append(charts);
  function el(tag,attrs={},textValue){
   const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -367,8 +385,8 @@ function renderAnalytics(out, snapshots){
  function chart(title,labels,series){
   const wrap=document.createElement('div');wrap.style.cssText='margin:14px 0;padding:12px;background:white;border:1px solid #d8e4df;border-radius:12px';
   const h=document.createElement('h4');h.textContent=title;wrap.append(h);
-  const width=700,height=260,left=52,right=18,top=26,bottom=58;
-  const svg=el('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':title,style:'width:100%;height:auto;max-height:320px'});
+  const width=Math.max(700,labels.length*76),height=260,left=52,right=18,top=26,bottom=58;
+  const svg=el('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':title,style:`width:100%;height:auto;min-width:${width}px`});
   const values=series.flatMap(x=>x.values);
   const max=Math.max(1,...values);
   const ceiling=Math.max(1,Math.ceil(max));
@@ -399,7 +417,7 @@ function renderAnalytics(out, snapshots){
     svg.append(el('text',{x:bx+(barW-3)/2,y:top+ph-bh-5,'text-anchor':'middle','font-size':11,fill:'#1b302b'},v));
    });
   });
-  wrap.append(svg);
+  const scroll=document.createElement('div');scroll.style.overflowX='auto';scroll.append(svg);wrap.append(scroll);
   const legend=document.createElement('p');legend.className='small';
   series.forEach((ser,i)=>{
    const span=document.createElement('span');span.style.cssText=`display:inline-block;margin-right:16px;color:${colors[i%colors.length]};font-weight:700`;
@@ -418,21 +436,26 @@ function renderAnalytics(out, snapshots){
  }
  function render(){
   charts.replaceChildren();
-  const sessions=[...grouped.get(selector.value)].sort((a,b)=>(a.fecha?.toMillis?.()||0)-(b.fecha?.toMillis?.()||0));
+  const sessions=[...grouped.get(selector.value)].filter(s=>modality(s)===mode.value).sort((a,b)=>(a.fecha?.toMillis?.()||0)-(b.fecha?.toMillis?.()||0));
   const completed=sessions.filter(s=>s.estado==='finalizada'&&Array.isArray(s.retos)&&s.retos.length===5);
   const notice=document.createElement('p');notice.className='small muted';
-  notice.textContent=`${sessions.length} sesión(es) recuperadas; ${completed.length} finalizada(s) con cinco retos. Las gráficas por reto usan la sesión finalizada más reciente.`;
+  notice.textContent=`${sessions.length} sesión(es) recuperadas; ${completed.length} finalizada(s) con cinco retos. Las gráficas por reto corresponden a la sesión seleccionada. La evolución incluye únicamente esta modalidad.`;
   charts.append(notice);
   if(!completed.length){const p=document.createElement('p');p.textContent='Aún no hay una sesión completa de cinco retos para graficar.';charts.append(p);return;}
-  const latest=completed[completed.length-1];
+  const latest=completed[Number(sessionPicker.value)]||completed[completed.length-1];
+  const summary=document.createElement('p');summary.style.cssText='padding:14px;background:#fff0e3;border-radius:12px;font-weight:700';summary.textContent=`${modality(latest)} | ${dateLabel(latest)} | Intentos: ${latest.retos.reduce((a,r)=>a+(Number(r.intentos)||0),0)} | Pistas: ${latest.retos.reduce((a,r)=>a+(Number(r.pistas)||0),0)} | Aciertos al primer intento: ${latest.retos.filter(r=>r.correcto&&Number(r.intentos)===1).length}/5`;charts.append(summary);
   const retos=[...latest.retos].sort((a,b)=>a.numero-b.numero);
   chart('Intentos y pistas por reto',retos.map(r=>'Reto '+r.numero),[
    {name:'Intentos',values:retos.map(r=>Number(r.intentos)||0)},
    {name:'Pistas',values:retos.map(r=>Number(r.pistas)||0)}
   ]);
-  chart('Selección de signos por reto',retos.map(r=>'Reto '+r.numero),[
-   {name:'Signos seleccionados',values:retos.map(r=>Array.isArray(r.signos)?r.signos.length:0)}
+  if(retos.every(r=>Array.isArray(r.signos)&&r.operacion)){
+  chart('Selección de operaciones por reto',retos.map(r=>'Reto '+r.numero),[
+   {name:'Selecciones correctas',values:retos.map(r=>r.signos.filter(x=>x===r.operacion).length)},
+   {name:'Selecciones incorrectas',values:retos.map(r=>r.signos.filter(x=>x!==r.operacion).length)}
   ]);
+  chart('Uso de pistas progresivas',['Comprende','Identifica','Elige operación'],[{name:'Retos con apoyo',values:[1,2,3].map(n=>retos.filter(r=>Number(r.pistas)>=n).length)}]);
+  }else{const p=document.createElement('p');p.textContent='Esta sesión histórica no contiene datos suficientes para desglosar los apoyos progresivos y la precisión de signos.';charts.append(p);}
   chart('Evolución entre sesiones',completed.map((sesion,i)=>{
    const fecha=sesion.fecha?.toDate?.();
    if(!fecha)return 'Sesión '+(i+1);
@@ -445,7 +468,7 @@ function renderAnalytics(out, snapshots){
   ]);
   if(completed.length===1){const p=document.createElement('p');p.className='small muted';p.textContent='La evolución mostrará una tendencia cuando el estudiante complete más sesiones.';charts.append(p);}
  }
- selector.onchange=render;render();out.append(panel);
+ selector.onchange=updateModes;mode.onchange=updateSessions;sessionPicker.onchange=render;updateModes();out.append(panel);
 }
 
 byId('refreshSessions').onclick=loadHistory;
