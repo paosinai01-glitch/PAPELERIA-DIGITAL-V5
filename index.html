@@ -190,7 +190,7 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js';
 import {getFirestore,collection,collectionGroup,doc,addDoc,updateDoc,getDocsFromServer,getDocFromServer,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js';
 const firebaseConfig={apiKey:'AIzaSyA36PzVwed30aDC0KZQDefHJmT63GiOle4',authDomain:'mi-tiendita-digital-v4.firebaseapp.com',projectId:'mi-tiendita-digital-v4',storageBucket:'mi-tiendita-digital-v4.firebasestorage.app',messagingSenderId:'395051599416',appId:'1:395051599416:web:5a696e57464f4223e588cd'};
-const DOCENTE_UID='yhU8ZSQdGlPJweCv3ByoSnnfxL33';
+const DOCENTE_UIDS=new Set(['yhU8ZSQdGlPJweCv3ByoSnnfxL33','dgQuYtYqffgOFogDUpx6khVgMYp2']);
 const DOMAIN='alumnos.example.com';
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const byId=id=>document.getElementById(id);
@@ -207,7 +207,7 @@ async function displayUser(next){
  byId('studentApp').classList.add('hide');byId('teacherPanel').classList.add('hide');
  byId('logoutButton').classList.toggle('hide',!next);
  if(!next){status('Inicia sesión para continuar.');return;}
- if(next.uid===DOCENTE_UID){profile={rol:'docente',activo:true};status('Acceso docente autorizado.');byId('teacherPanel').classList.remove('hide');void loadHistory();return;}
+ if(DOCENTE_UIDS.has(next.uid)){profile={rol:'docente',activo:true};status('Acceso docente autorizado.');byId('teacherPanel').classList.remove('hide');void loadHistory();return;}
  const identity=studentFromEmail(next.email);
  if(!identity){status('Esta cuenta no corresponde a los grupos autorizados.');return;}
  // El correo de Firebase Authentication identifica el grupo y el número de lista.
@@ -269,7 +269,7 @@ let historyRequest=0;
 async function loadHistory(){
  const request=++historyRequest;
  const out=byId('sessionsList');out.textContent='Consultando sesiones guardadas en Firebase…';
- if(!auth.currentUser||auth.currentUser.uid!==DOCENTE_UID){out.textContent='Debes iniciar sesión con la cuenta docente autorizada.';return;}
+ if(!auth.currentUser||!DOCENTE_UIDS.has(auth.currentUser.uid)){out.textContent='Debes iniciar sesión con la cuenta docente autorizada.';return;}
  const notes=[];const sessionsByPath=new Map();const records=new Map();let profileCount=null;
  const note=(message)=>notes.push(message);
  const collectSession=(snapshot)=>{
